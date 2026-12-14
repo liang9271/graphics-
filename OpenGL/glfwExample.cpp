@@ -358,9 +358,12 @@ const glm::vec3 worldUp(0.0f, 1.0f, 0.0f);
     double timeDiff = 0.0, startFrameTime = 0.0, endFrameTime = 0.0;
     const GLuint diffuseTextureID = loadTexture("earth_daymap_2k.png");
     const GLuint specularTextureID = loadTexture("earth_specular_map_2k.png");
+    const GLuint mercuryTextureID = createSolidTexture(150, 145, 135);
+    const GLuint venusTextureID = createSolidTexture(220, 175, 105);
     const GLuint marsTextureID = createSolidTexture(190, 75, 45);
     const GLuint jupiterTextureID = createSolidTexture(205, 155, 105);
     const GLuint saturnTextureID = createSolidTexture(205, 185, 125);
+    const GLuint uranusTextureID = createSolidTexture(130, 210, 220);
     const GLuint neptuneTextureID = createSolidTexture(65, 110, 220);
 
     struct Planet {
@@ -371,11 +374,14 @@ const glm::vec3 worldUp(0.0f, 1.0f, 0.0f);
         float rotationSpeed;
     };
     const std::vector<Planet> planets{
-        {marsTextureID, 2.0f, 0.16f, 0.55f, 0.8f},
-        {diffuseTextureID, 2.9f, 0.22f, 0.40f, 0.65f},
-        {jupiterTextureID, 4.0f, 0.38f, 0.27f, 0.5f},
-        {saturnTextureID, 5.2f, 0.32f, 0.20f, 0.45f},
-        {neptuneTextureID, 6.4f, 0.27f, 0.15f, 0.35f}
+        {mercuryTextureID, 1.2f, 0.10f, 1.10f, 1.20f},
+        {venusTextureID, 1.8f, 0.18f, 0.80f, 0.95f},
+        {diffuseTextureID, 2.5f, 0.22f, 0.60f, 0.65f},
+        {marsTextureID, 3.3f, 0.16f, 0.48f, 0.80f},
+        {jupiterTextureID, 4.5f, 0.38f, 0.27f, 0.50f},
+        {saturnTextureID, 5.7f, 0.32f, 0.20f, 0.45f},
+        {uranusTextureID, 6.9f, 0.28f, 0.16f, 0.40f},
+        {neptuneTextureID, 8.1f, 0.27f, 0.13f, 0.35f}
     };
 
     /* Loop until the user closes the window */
@@ -445,7 +451,7 @@ const glm::vec3 worldUp(0.0f, 1.0f, 0.0f);
                 glm::vec3(planet.orbitRadius, planet.orbitRadius, 1.0f));
             glUniformMatrix4fv(orbitModelMatrixID, 1, GL_FALSE,
                                glm::value_ptr(orbitModelMatrix));
-            //glDrawArrays(GL_LINE_LOOP, 0, orbitSegments);
+            glDrawArrays(GL_LINE_LOOP, 0, orbitSegments);
         }
         glBindVertexArray(0);
         orbitShader.deactivate();
