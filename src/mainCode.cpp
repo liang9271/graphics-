@@ -162,12 +162,27 @@ int main(int argc, char** argv)
         ground1->setShader(groundShader);
         ground2->setShader(groundShader);
 
+        const point3 rectangleBottomLeft(3.2, -1.0, -7.0);
+        const point3 rectangleBottomRight(5.2, -1.0, -7.0);
+        const point3 rectangleTopRight(5.2, 2.0, -7.0);
+        const point3 rectangleTopLeft(3.2, 2.0, -7.0);
+        auto rectangleTriangle1 = std::make_shared<Triangle>(
+            rectangleBottomLeft, rectangleBottomRight, rectangleTopRight);
+        auto rectangleTriangle2 = std::make_shared<Triangle>(
+            rectangleBottomLeft, rectangleTopRight, rectangleTopLeft);
+        auto rectangleShader =
+            std::make_shared<LambertianShader>(color(0.9, 0.65, 0.15));
+        rectangleTriangle1->setShader(rectangleShader);
+        rectangleTriangle2->setShader(rectangleShader);
+
         scene.addShape(lambertianSphere);
         scene.addShape(blinnPhongSphere);
         scene.addShape(ground1);
         scene.addShape(ground2);
         scene.addShape(mirrorSphere1);
         scene.addShape(mirrorSphere2);
+        scene.addShape(rectangleTriangle1);
+        scene.addShape(rectangleTriangle2);
 
         sceneContainer.getCamera().emplace(
             point3(-1, 5, 2.5),

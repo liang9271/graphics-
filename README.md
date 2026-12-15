@@ -1,4 +1,40 @@
-This project uses CMake and vcpkg for managing C++ dependencies. It serves as a simple example to test your build setup before we get into more complicted code.
+## 3D Planet Scene: Build and Controls
+
+This part of the project renders animated planets, orbit lines, a Sun, and a
+procedural galaxy background using OpenGL.
+
+### Build on macOS
+
+Install CMake, vcpkg, and the required graphics dependencies. Set `VCPKG_ROOT`
+to the vcpkg directory, then run the following commands from the project root:
+
+cmake --preset=default
+cmake --build buildVCPkg --target glfwExample
+
+The executable is created at:
+
+buildVCPkg/OpenGL/glfwExample
+
+### Run
+
+./buildVCPkg/OpenGL/glfwExample
+
+
+### Camera Controls
+
+Input Action:
+Mouse : Look left, right, up, and down 
+W : Move up 
+S : Move down 
+A : Move left relative to the camera 
+D : Move right relative to the camera 
+Q : Move forward 
+E : Move backward
+Left Shift : Move faster 
+Escape : Close the window 
+........................................................................................
+
+
 
 ## Bronze Extension: Bounding Volume Hierarchy
 
@@ -25,15 +61,10 @@ The original brute-force intersection method is retained so the benchmark can
 compare both approaches and verify that they produce the same image.
 
 ### Build, test, and render
-
-From the repository folder, configure a Release build and build the renderer,
-benchmark, and BVH test:
-
-```sh
 cmake --preset=default -DCMAKE_BUILD_TYPE=Release
 cmake --build buildVCPkg --target mainCode bvhBenchmark utest_bvh
 ctest --test-dir buildVCPkg --output-on-failure
-```
+
 
 The configure step requires the project dependencies described in the
 vcpkg setup section below. The test command runs the unit tests, including
@@ -41,99 +72,11 @@ checks that BVH and brute-force intersections return the same nearest shape.
 
 Render the built-in scene as a 1000x1000 PNG without opening the preview:
 
-```sh
 ./buildVCPkg/src/mainCode --no-preview --width 1000 --height 1000 \
   --outputfile render.png
-```
 
 Run the benchmark:
-
-```sh
 ./buildVCPkg/src/bvhBenchmark
-```
-
-The benchmark renders a scene containing 108 Lambertian (diffuse) spheres and
-a ground triangle at 1000x1000, with four rays per pixel. It times three
-renders with the BVH and three without, then reports the median time and
-speedup. It also checks that both render paths produce identical images.
-
-Example result from an Apple M2 Pro (Release build):
-
-| Scene | Resolution / samples | BVH build | BVH render | Brute-force render | Speedup |
-|---|---:|---:|---:|---:|---:|
-| 108 spheres + ground triangle | 1000x1000 / 4 rays per pixel | 0.03 ms | 495.31 ms | 1238.72 ms | 2.50x |
-
-Render times vary by computer; run the benchmark on your own machine to get
-its timings.
-
-## Building Using CMake Presets
-
-We have several CMake Build Presets that are outlined in the CMakePresets.json. Some are for building for Release or Debug mode. Running the default setup is just fine too.
-
-```
-cd <path/to/this source>
-cmake --preset=default
-```
-
-Each preset defines its own build directory and various build variables that are important on that system.
-
-Then, to build this source, you would
-
-```
-cd buildVCPkg
-cmake --build .
-```
-
-Your executables will then be in the build folder. They may be in sub-folders depending on the environment.
-
-
-
-## Development Environment Setup
-
-Before you get too deep into this, you will need some tools, depending on your operating system and hardware. To build this, you do need some development tools for C++. The following sections will help with each of your specific environments.  Minimally, you need a terminal, a good C++ editor, a git command line client, and of course a C++ compiler toolchain.
-
-### Linux
-
-The following command in Ubuntu (or related) Linux will get you most of what you might
-
-```
-sudo apt update
-sudo apt install build-essential cmake git g++ pkg-config libgl-dev libglu-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev 
-```
-
-### macOS
-
-On macOS, you'll will need to get Apple's Xcode development environment and IDE installed. It's on the AppStore.
-
-After this, you will want to install Brew:
-
-```
-https://brew.sh/
-```
-
-Brew is a package installer for mac os that works well.  You can install pretty much any package with Brew that are available on Linux machines.
-
-```
-brew install cmake
-```
-
-will get you initially started.
-
-
-### Windows
-
-Building on Windows requires installing a few packages:
-
-* Visual Studio Community Edition 2022 (or newer - such as 2026) - this includes Microsoft's C++ compiler
-* CMake https://cmake.org/download/
-* Git Bash https://git-scm.com/downloads - You can use the powershell, but this is a nice Unix terminal for Windows and it comes with git
-* VS Code https://code.visualstudio.com - VSCode is a nice editor for C++
-
-When you install Microsoft Visual Studio Community Edition, feel free
-to add whatever development languages and frameworks you want, but
-certainly add C++ and the graphics libraries (DirectX, etc...). Once
-the development environments are installed, make sure to setup your
-git SSH keys if you want.
 
 
 # vcpkg - Generalized Build Instructions for Windows, macos and Linux
@@ -144,7 +87,7 @@ We support a more generalized build system using vcpkg [https://learn.microsoft.
 
 ## Setting up vcpkg
 
-To setup vcpkg, you will need to clone the vcpkg repository and setup environment variables that CMake can use to locate your vcpkg install.  More information on vcpkg and specific details for setting it up on different systems (Windows vs. Linux-based systems) can be found here: [https://learn.microsoft.com/en-us/vcpkg/get_started/overview](https://learn.microsoft.com/en-us/vcpkg/get_started/overview). 
+setup vcpkg, you will need to clone the vcpkg repository and setup environment variables that CMake can use to locate your vcpkg install.  More information on vcpkg and specific details for setting it up on different systems (Windows vs. Linux-based systems) can be found here: [https://learn.microsoft.com/en-us/vcpkg/get_started/overview](https://learn.microsoft.com/en-us/vcpkg/get_started/overview). 
 
 Determine a location where you want vcpkg installed. It can be in system location for all users or cloned into your own user account. After cloning, be sure to run the bootstrap batch file in the vcpkg folder.
 

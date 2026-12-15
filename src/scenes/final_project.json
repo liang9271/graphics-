@@ -1,0 +1,42 @@
+{
+  "scene": {
+    "camera": [
+      {
+        "type": "perspective",
+        "position": [0, 3, 8],
+        "lookatPoint": [0, 0, -4],
+        "focalLength": 0.4,
+        "imagePlaneWidth": 0.5
+      }
+    ],
+    "light": [
+      { "type": "point", "position": [-3, 6, 3], "intensity": [1, 1, 1] }
+    ],
+    "shader": [
+      { "name": "red", "type": "Lambertian", "diffuse": [0.8, 0.15, 0.1] },
+      {
+        "name": "blue",
+        "type": "BlinnPhong",
+        "diffuse": [0.1, 0.2, 0.8],
+        "specular": [1, 1, 1],
+        "phongExp": 32
+      }
+    ],
+    "shape": [
+      {
+        "name": "red_sphere",
+        "type": "sphere",
+        "center": [-1, 0, -4],
+        "radius": 1,
+        "shader": { "ref": "red" }
+      },
+      {
+        "name": "blue_sphere",
+        "type": "sphere",
+        "center": [1, 0, -4],
+        "radius": 1,
+        "shader": { "ref": "blue" }
+      }
+    ]
+  }
+}
