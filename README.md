@@ -1,38 +1,89 @@
-## 3D Planet Scene: Build and Controls
+## Silver Level: Real-time OpenGL Rasterizer
 
-This part of the project renders animated planets, orbit lines, a Sun, and a
-procedural galaxy background using OpenGL.
+Repository: [liang9271/graphics-](https://github.com/liang9271/graphics-)
 
-### Build on macOS
+The OpenGL application renders an animated solar system with tessellated
+spheres, orbit rings, a procedural star background, Lambertian and Blinn-Phong
+GLSL shaders, and a mouse-look camera. It can also load a Wavefront OBJ mesh.
+
+### Build and run
 
 Install CMake, vcpkg, and the required graphics dependencies. Set `VCPKG_ROOT`
-to the vcpkg directory, then run the following commands from the project root:
+to your vcpkg directory, then from the repository root run:
 
+```sh
 cmake --preset=default
-cmake --build buildVCPkg --target glfwExample
-
-The executable is created at:
-
-buildVCPkg/OpenGL/glfwExample
-
-### Run
-
+cmake --build buildVCPkg --target glfwExample mainCode
 ./buildVCPkg/OpenGL/glfwExample
+```
 
+Load an OBJ triangle mesh by passing its path:
 
-### Camera Controls
+```sh
+./buildVCPkg/OpenGL/glfwExample path/to/model.obj
+```
 
-Input Action:
-Mouse : Look left, right, up, and down 
-W : Move up 
-S : Move down 
-A : Move left relative to the camera 
-D : Move right relative to the camera 
-Q : Move forward 
-E : Move backward
-Left Shift : Move faster 
-Escape : Close the window 
-........................................................................................
+The loader triangulates polygon faces and rebuilds missing normals. The default
+creative scene is the animated solar system. Use `1` or `2` to switch shading
+for an optional loaded mesh.
+
+### Interactive camera controls
+
+| Input | Action |
+| --- | --- |
+| Mouse movement | Look left/right and up/down (mouse-look) |
+| `W` / `S` | Move up / down in world space |
+| `A` / `D` | Move left / right relative to the camera |
+| `Q` / `E` | Move forward / backward in the view direction |
+| Left Shift | Move faster |
+| `1` / `2` | Lambertian / Blinn-Phong shading for the loaded mesh |
+| `T` | Print current FPS |
+| Escape | Close the application |
+
+### Ray tracer vs. rasterizer
+
+The two images below show the same scene from
+[`src/scenes/final_project.json`](src/scenes/final_project.json): two spheres
+(red Lambertian and blue Blinn-Phong), the same point light, camera, and
+background. The rasterizer comparison capture uses tessellated triangle
+spheres with the matching transforms and material parameters.
+
+| Ray tracer | OpenGL rasterizer |
+| --- | --- |
+| ![Ray-traced two-sphere scene](renders/side_by_side_raytracer.png) | ![Rasterized two-sphere scene](renders/side_by_side_rasterizer.png) |
+
+The ray tracer intersects mathematically smooth spheres and evaluates lighting
+per ray; the rasterizer draws finite triangle meshes and interpolates vertex
+normals across their faces. This can produce slight differences in silhouettes
+and specular highlights. The ray tracer supports shadow/reflection rays, while
+this rasterizer currently uses depth testing but does not implement shadow
+mapping or reflections; this comparison scene has no ground plane, so cast
+shadows are not prominent in either image. Both images are saved as PNG files
+in `renders/`.
+
+Regenerate the comparison images from the repository root:
+
+```sh
+./buildVCPkg/src/mainCode --inputfile src/scenes/final_project.json \
+  --outputfile renders/side_by_side_raytracer.png --width 1032 --height 1000 \
+  --no-preview
+./buildVCPkg/OpenGL/glfwExample --capture renders/side_by_side_rasterizer.png
+```
+
+### Creative real-time scene
+
+The default animated solar-system scene features eight colored orbiting planets,
+a lit Sun, orbit rings, and animated stars; the camera controls above let you
+fly around it in real time. A sample frame is included here:
+
+![Creative OpenGL solar-system scene](renders/creative_solar_system.png)
+
+To reproduce the sample capture, run:
+
+```sh
+./buildVCPkg/OpenGL/glfwExample --capture-scene \
+  renders/creative_solar_system.png
+```.
 
 
 
