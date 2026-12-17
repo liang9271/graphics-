@@ -9,9 +9,12 @@ testing, so silhouettes and highlights differ.
 
 Render/capture the comparison from the repository root:
 
-./buildVCPkg/src/mainCode --inputfile src/scenes/final_project.json --outputfile renders/side_by_side_raytracer.png --width 1032 --height 1000 --no-preview
+cmake --build buildVCPkg --target mainCode glfwExample
 
+./buildVCPkg/src/mainCode --inputfile src/scenes/final_project.json --outputfile renders/side_by_side_raytracer.png --width 1032 --height 1000 --no-preview
 ./buildVCPkg/OpenGL/glfwExample --capture renders/side_by_side_rasterizer.png
+
+open renders/side_by_side_raytracer.png renders/side_by_side_rasterizer.png
 
 ...........................................................................................................
 LAB1
